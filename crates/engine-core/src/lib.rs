@@ -5,7 +5,7 @@ pub use error::{EngineError, EngineResult};
 pub use transport::{Transport, TransportState};
 
 /// Core audio engine.
-/// 
+///
 /// Manages transport state and coordinates with backends.
 /// This struct is intentionally simple for Phase 0; graph and routing logic
 /// will be added in Phase 1.

@@ -1,15 +1,49 @@
+# Rust build artifacts
 /target
-/build
-/.idea
-/.gradle
-*.log
-*.iml
-*.class
+Cargo.lock
+
+# Java build artifacts
+**/target/
+**/bin/
+**/*.class
 *.jar
+*.war
+*.ear
+**/.m2/
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.settings/
+*.iml
+
+# Build artifacts
+/build
+dependency-reduced-pom.xml
+
+# Logs
+*.log
+
+# Native libraries (built separately)
 *.dll
 *.so
 *.dylib
-/.DS_Store
-AGENTS.md
-/.github/copilot-instructions.md
-/.github/skills/
+
+# OS files
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Editor backups
+*.orig
+*.bak
+
+# Environment
+.env
+.env.local

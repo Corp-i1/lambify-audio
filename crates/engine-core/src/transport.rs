@@ -9,7 +9,7 @@ pub enum TransportState {
 }
 
 /// Transport controls basic playback state.
-/// 
+///
 /// Must remain allocation-free and deterministic.
 /// All state transitions are validated before execution.
 #[derive(Debug)]
@@ -76,9 +76,7 @@ impl Transport {
                 self.frame_position = 0;
                 Ok(())
             }
-            TransportState::Stopped => {
-                Err(EngineError::InvalidStateTransition)
-            }
+            TransportState::Stopped => Err(EngineError::InvalidStateTransition),
         }
     }
 
@@ -186,7 +184,10 @@ mod tests {
         assert_eq!(transport.frame_position(), 1000);
 
         transport.start().unwrap();
-        assert_eq!(transport.seek(2000), Err(EngineError::InvalidStateTransition));
+        assert_eq!(
+            transport.seek(2000),
+            Err(EngineError::InvalidStateTransition)
+        );
     }
 
     #[test]

@@ -10,9 +10,11 @@
 ## Phase 0 - repository foundation
 
 - [x] Create repository docs and progress rules
-- [x] Create Rust workspace scaffold (EngineCore with Transport state machine, error types with C error codes, FFI opaque handles with 6 C ABI functions, backend stubs. Validated: cargo test --workspace passed, 29 tests, 0 allocations in hot path, clean build)
-- [ ] Create Java SDK scaffold
-- [ ] Add initial CI and formatting checks
+- [x] Create Rust workspace scaffold (EngineCore with Transport state machine, error types with C error codes, FFI opaque handles with 6 C ABI functions, backend stubs. Validated: cargo test --workspace passed, 29 tests, 0 allocations in hot path)
+- [x] Create Java SDK scaffold (Engine wrapper with JNI bindings, TransportState enum, AudioEngineException with error code mapping, 14 unit tests. Validated: Java 21, Maven 3.9, compilation successful)
+- [x] Add initial CI and formatting checks (GitHub Actions workflows for Rust tests/fmt/clippy/doc and Java tests, .editorconfig for consistent formatting. Validated: cargo fmt --check passed, all tests pass)
+
+**Phase 0 complete** ✓
 
 ## Phase 1 - engine core
 

@@ -108,6 +108,9 @@ mod tests {
     #[test]
     fn pipewire_connect_not_available_in_phase_0() {
         let mut backend = PipeWireBackend::new();
-        assert_eq!(backend.connect("default"), Err(PipeWireError::ServerNotAvailable));
+        assert_eq!(
+            backend.connect("default"),
+            Err(PipeWireError::ServerNotAvailable)
+        );
     }
 }

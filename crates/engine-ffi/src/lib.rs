@@ -2,7 +2,7 @@ use engine_core::{EngineCore, EngineError, TransportState};
 use std::ptr;
 
 /// Opaque handle for Java-facing EngineCore.
-/// 
+///
 /// This is a zero-sized type that prevents Java code from directly
 /// constructing or manipulating the engine. All access must go through
 /// C ABI functions below.
@@ -13,7 +13,7 @@ pub struct EngineHandle {
 
 impl EngineHandle {
     /// Transmute opaque handle to internal EngineCore reference.
-    /// 
+    ///
     /// # Safety
     /// - `handle` must be valid and created by `engine_create()`
     /// - Caller must ensure the EngineCore is not dropped while this ref exists
@@ -26,7 +26,7 @@ impl EngineHandle {
     }
 
     /// Transmute opaque handle to internal mutable EngineCore reference.
-    /// 
+    ///
     /// # Safety
     /// - `handle` must be valid and created by `engine_create()`
     /// - Caller must ensure the EngineCore is not dropped while this ref exists
@@ -80,7 +80,11 @@ pub extern "C" fn engine_create_with_sample_rate(sample_rate: u32) -> *mut Engin
 pub extern "C" fn engine_start(handle: *mut EngineHandle) -> i32 {
     unsafe {
         match EngineHandle::as_mut(handle) {
-            Some(engine) => engine.start().map(|_| 0).map_err(|e| e.code()).unwrap_or(-1),
+            Some(engine) => engine
+                .start()
+                .map(|_| 0)
+                .map_err(|e| e.code())
+                .unwrap_or(-1),
             None => EngineError::InvalidParameter.code(),
         }
     }
@@ -114,13 +118,11 @@ pub extern "C" fn engine_stop(handle: *mut EngineHandle) -> i32 {
 pub extern "C" fn engine_get_state(handle: *const EngineHandle) -> i32 {
     unsafe {
         match EngineHandle::as_ref(handle) {
-            Some(engine) => {
-                match engine.transport().state() {
-                    TransportState::Stopped => 0,
-                    TransportState::Playing => 1,
-                    TransportState::Paused => 2,
-                }
-            }
+            Some(engine) => match engine.transport().state() {
+                TransportState::Stopped => 0,
+                TransportState::Playing => 1,
+                TransportState::Paused => 2,
+            },
             None => -1,
         }
     }
