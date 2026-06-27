@@ -1,0 +1,16 @@
+/target
+/build
+/.idea
+/.gradle
+*.log
+*.iml
+*.class
+*.jar
+*.dll
+*.so
+*.dylib
+/.DS_Store
+AGENTS.md
+/.github/copilot-instructions.md
+/.github/skills/
+.gitignore
